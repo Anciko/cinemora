@@ -1,27 +1,40 @@
-import { CssBaseline } from "@mui/material";
-import { Route, Routes } from "react-router";
-import { Movies, MovieInformation, Actors, Profile } from "./components";
-import useStyles from "./components/styles";
+import Stack from "@mui/material/Stack";
+import Button from "@mui/material/Button";
+
+import "./features/counter/counterSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { increase, decrease, reset } from "./features/counter/counterSlice";
 
 function App() {
-  const classes = useStyles();
+  const { count } = useSelector((store) => store.counter);
+  const { quantity } = useSelector((store) => store.product);
+  
+
+  const dispatch = useDispatch();
+
   return (
-    <div className={classes.root}>
-      <CssBaseline />
-      <main className={classes.content}>
-        <div className={classes.toolbar}></div>
-        <Routes>
-          <Route index path="/" element={<Movies />}></Route>
-          <Route
-            index
-            path="/movies/:id"
-            element={<MovieInformation />}
-          ></Route>
-          <Route index path="/actors" element={<Actors />}></Route>
-          <Route index path="/profile" element={<Profile />}></Route>
-        </Routes>
-      </main>
-    </div>
+    <>
+      <Stack
+        spacing={2}
+        direction="row"
+        sx={{
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <p>Quantitty is {quantity}</p>
+        <h3>Count : {count} </h3>
+        <Button variant="contained" onClick={() => dispatch(decrease("Decrease the count."))}>
+          Decrease -
+        </Button>
+        <Button variant="contained" onClick={() => dispatch(increase(2))}>
+          Increase +{" "}
+        </Button>
+        <Button variant="contained" onClick={() => dispatch(reset())}>
+          Reset
+        </Button>
+      </Stack>
+    </>
   );
 }
 
